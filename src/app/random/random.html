@@ -1,0 +1,13 @@
+<h2>Losowanie od 1 do {{ max }}</h2>
+
+<button type="button" (click)="generate()">Losuj</button>
+
+@if (value !== null) {
+  <p>Wylosowana liczba: {{ value }}</p>
+
+  <p [style.color]="isLow ? 'green' : 'red'">
+    {{ isLow
+    ? 'Liczba jest mniejsza lub równa połowie maksimum.'
+    : 'Liczba jest większa od połowy maksimum.' }}
+  </p>
+}

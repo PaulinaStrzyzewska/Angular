@@ -1,0 +1,15 @@
+<h2>Lista tekstów</h2>
+
+<form (submit)="addItem(newItem); $event.preventDefault()">
+  <input #newItem type="text" placeholder="Wpisz tekst">
+  <button type="submit">Dodaj</button>
+</form>
+
+<ul>
+  @for (item of items; track $index) {
+    <li>
+      {{ item }}
+      <a href="#" (click)="removeItem($index); $event.preventDefault()">usuń</a>
+    </li>
+  }
+</ul>
