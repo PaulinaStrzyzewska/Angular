@@ -1,0 +1,15 @@
+@if (location; as selectedLocation) {
+  <h2>Prognoza: {{ selectedLocation.city }}, {{ selectedLocation.country }}</h2>
+
+  <ul>
+    @for (measurement of measurements; track measurement.date) {
+      <li>{{ measurement.date }}: {{ measurement.celsius }} °C</li>
+    } @empty {
+      <li>Brak pomiarów dla tej lokalizacji.</li>
+    }
+  </ul>
+} @else {
+  <p>Nie znaleziono lokalizacji o ID {{ locationId }}.</p>
+}
+
+<a routerLink="/">Powrót do listy lokalizacji</a>
